@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Оформление заказа. Домик на дереве</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e8913a">
+<link rel="icon" href="img/logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="index.html"><img src="img/logo.png" alt="" width="44" height="44">Осинник</a><a href="index.html#katalog">Вернуться в магазин</a></div></header>
+<main class="page"><div class="in">
+<div id="order">
+<h1>Ваш заказ</h1>
+<p id="none" class="lead" hidden>В корзине пусто. <a href="index.html#katalog">Выбрать набор</a></p>
+<div class="order" id="work">
+  <form id="zakaz" novalidate>
+    <fieldset><legend>Кто заказывает</legend>
+      <label class="opt"><input type="radio" name="kto" value="lico" checked><span>Для себя</span></label>
+      <label class="opt"><input type="radio" name="kto" value="org"><span>Для организации, по счёту</span></label>
+      <div class="two" id="org" hidden><label class="f"><span>Название организации</span><input name="orgname" autocomplete="organization"></label><label class="f"><span>ИНН</span><input name="inn" inputmode="numeric" maxlength="12"></label></div>
+    </fieldset>
+    <fieldset><legend>Как с вами связаться</legend>
+      <label class="f"><span>Имя</span><input name="imya" autocomplete="name"></label>
+      <div class="two"><label class="f"><span>Телефон</span><input name="tel" type="tel" autocomplete="tel" placeholder="+7"></label><label class="f"><span>Почта</span><input name="pochta" type="email" autocomplete="email"></label></div>
+    </fieldset>
+    <fieldset><legend>Доставка</legend><div id="dost"></div>
+      <label class="f" id="adr"><span></span><input name="adres" autocomplete="street-address"></label>
+      <label class="f"><span>Комментарий, если нужен</span><textarea name="komment"></textarea></label>
+    </fieldset>
+    <label class="opt"><input type="checkbox" name="soglasie"><span>Согласен на <a href="soglasie.html" target="_blank">обработку персональных данных</a> для выполнения заказа <small id="sogl-e" hidden>Без согласия мы не можем принять заказ</small></span></label>
+    <p class="note">Оформляя заказ, вы принимаете <a href="oferta.html" target="_blank">условия продажи</a>. Покупатель должен быть старше 18 лет.</p>
+    <p class="note" id="err" role="alert" hidden></p>
+    <button class="btn big" id="send" type="submit"></button>
+    <p class="note" id="note"></p>
+  </form>
+  <aside><h2>В корзине</h2><ul class="lines" id="items"></ul><div class="sum"><p><span>Итого без доставки</span><b id="total"></b></p></div></aside>
+</div></div>
+<div class="done" id="done" tabindex="-1" hidden>
+  <h2></h2><p class="lead" id="how"></p><pre id="txt"></pre>
+  <div class="acts" id="acts"><a class="btn big" id="mail">Отправить письмом</a><button class="btn big line" type="button" id="copy">Скопировать текст</button><a class="btn big line" href="tel:+79397428886">Позвонить</a></div>
+</div>
+</div></main>
+<footer><div class="in">
+  <p>ООО «Биотехнополес», торговая марка «Осинник». ИНН 1675006645, ОГРН 1261600025499. <a href="tel:+79397428886">+7&nbsp;939&nbsp;742-88-86</a></p>
+  <p><a href="oferta.html">Условия продажи</a> <a href="politika.html">Персональные данные</a> <a href="dostavka.html">Доставка и возврат</a></p>
+</div></footer>
+<script src="nastroyki.js"></script>
+<script src="shop.js"></script>
+<script src="zakaz.js"></script>
+</body>
+</html>
