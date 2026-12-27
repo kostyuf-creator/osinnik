@@ -3,12 +3,13 @@
   document.querySelectorAll('[data-when]').forEach(e => { e.hidden = (e.dataset.when === 'pay') !== !!(S.oplataVklyuchena && S.tbankTerminalKey && S.adresZayavok); });
 
   // Каталог
-  $('goods').innerHTML = Object.entries(S.tovary).map(([id, t]) => `<li><div class="pic">${t.zakaz ? '<span class="tag">Предзаказ</span>' : ''}<img src="${t.img}" alt="" loading="lazy"></div><h3>${t.name}</h3><p>${t.txt}</p><div class="pay"><strong>${Cart.rub(t.cena)}</strong><button class="btn" type="button" data-add="${id}" aria-label="В корзину: ${t.name}">В корзину</button></div></li>`).join('');
+  $('goods').innerHTML = Object.entries(S.tovary).map(([id, t]) => `<li><div class="pic">${t.zakaz ? '<span class="tag">Предзаказ</span>' : ''}${Cart.old(id) ? `<span class="tag off">Скидка ${Cart.rub(Cart.old(id)-t.cena)}</span>` : ''}<img src="${t.img}" alt="" loading="lazy"></div><h3>${t.name}</h3><p>${t.txt}</p><div class="pay"><strong>${Cart.priceHtml(t.cena, Cart.old(id))}</strong><button class="btn" type="button" data-add="${id}" aria-label="В корзину: ${t.name}">В корзину</button></div></li>`).join('');
 
   // Первый экран: цена и лес
   const les = $('les-on'), price = () => S.tovary.nabor.cena + (les.checked ? S.tovary.les.cena : 0);
-  const both = () => { const v = S.tovary.vmeste.cena; return les.checked ? Math.min(v, price()) : price(); };
-  const showPrice = () => { $('hero-price').textContent = Cart.rub(both()); };
+  const off = Cart.old('vmeste') - S.tovary.vmeste.cena, sale = Cart.old('vmeste') > 0;
+  if (sale) $('les-price').innerHTML = `ещё ${Cart.priceHtml(S.tovary.les.cena - off, S.tovary.les.cena)}, вместе дешевле на ${Cart.rub(off)}`;
+  const showPrice = () => { const on = les.checked && sale; $('hero-price').innerHTML = on ? Cart.priceHtml(S.tovary.vmeste.cena, Cart.old('vmeste')) : Cart.rub(price()); $('hero-sale').hidden = !on; $('hero-sale').textContent = on ? `Скидка ${Cart.rub(off)} за два набора сразу` : ''; };
   $('hero-add').onclick = () => { Cart.add(les.checked ? 'vmeste' : 'nabor'); $('cart').showModal(); };
 
   // Вращение домика: 24 кадра без украшений и 24 с лесом

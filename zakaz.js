@@ -32,7 +32,7 @@
   Object.keys(rules).forEach(n => { form[n].onblur = () => { if (form[n].value) check(n); }; form[n].oninput = () => { if (form[n].closest('.f').classList.contains('bad')) check(n); }; });
 
   const nomer = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${p(d.getDate())}${p(d.getMonth()+1)}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`; };
-  const text = no => { const d = dost(), f = form; return [`Заказ ${no}`, '', ...Cart.all().map(t => `${t.name}, ${t.n} шт., ${Cart.rub(t.sum)}`), `Итого без доставки: ${Cart.rub(Cart.total())}`, '',
+  const text = no => { const d = dost(), f = form; return [`Заказ ${no}`, '', ...Cart.all().map(t => `${t.name}, ${t.n} шт., ${Cart.rub(t.sum)}`), ...(Cart.sale() ? [`Скидка за комплект: ${Cart.rub(Cart.sale())}, уже учтена`] : []), `Итого без доставки: ${Cart.rub(Cart.total())}`, '',
     ...(org() ? [`Организация: ${f.orgname.value.trim()}, ИНН ${f.inn.value.trim()}`, 'Нужен счёт'] : []), `Имя: ${f.imya.value.trim()}`, `Телефон: ${f.tel.value.trim()}`, `Почта: ${f.pochta.value.trim()}`, `Доставка: ${d.name}${d.adres ? ', '+f.adres.value.trim() : ''}`,
     ...(f.komment.value.trim() ? [`Комментарий: ${f.komment.value.trim()}`] : [])].join('\n').replace(/\u00a0/g, ' '); };
 

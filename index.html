@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#e8913a">
 <link rel="icon" href="img/logo.png">
 <link rel="preload" href="fonts/SofiaSansExtraCondensed.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2.1">
 </head>
 <body>
 
@@ -25,7 +25,8 @@
     <div class="buy">
       <h1>Домик<br>на дереве</h1>
       <p class="lead">Набор для творчества: 150 осиновых палочек и всё, чем их пилить и клеить. Домик высотой 41&nbsp;см собирается за 3–4&nbsp;часа.</p>
-      <label class="plus"><input type="checkbox" id="les-on"><span><b>Посадить вокруг лес</b> мох, галька, деревца и огоньки, ещё <span data-price="les"></span></span></label>
+      <label class="plus"><input type="checkbox" id="les-on"><span><b>Посадить вокруг лес</b> мох, галька, деревца и огоньки, <span id="les-price">ещё <span data-price="les"></span></span></span></label>
+      <p class="off" id="hero-sale" role="status" hidden></p>
       <div class="pay"><strong id="hero-price"></strong><button class="btn big" type="button" id="hero-add">В корзину</button></div>
       <p class="small"><b class="age">14+</b> Клей горячий, ножовка острая. Работать рядом со взрослым.</p>
     </div>
@@ -95,11 +96,11 @@
       <div class="pay"><strong data-price="les"></strong><button class="btn big" type="button" data-add="les">В корзину</button></div>
     </div>
     <ul class="forest">
-      <li><img src="img/l-moh.webp" alt="" loading="lazy" width="420" height="420"><h3>Мох</h3><p>На крышу и основание.</p></li>
+      <li><img src="img/l-moh.webp" alt="" loading="lazy" width="420" height="420"><h3>Мох</h3><p>Искусственный. На крышу, крону и основание.</p></li>
       <li><img src="img/l-galka.webp" alt="" loading="lazy" width="420" height="420"><h3>Галька</h3><p>Дорожка к лестнице, камешки 3–8&nbsp;мм.</p></li>
-      <li><img src="img/l-derevo.webp" alt="" loading="lazy" width="420" height="420"><h3>Два деревца</h3><p>По 8–12&nbsp;см, встают на основание.</p></li>
+      <li><img src="img/l-derevo.webp" alt="" loading="lazy" width="420" height="420"><h3>Два деревца</h3><p>По 8&nbsp;см, встают на основание.</p></li>
       <li><img src="img/l-shpagat.webp" alt="" loading="lazy" width="420" height="420"><h3>Шпагат</h3><p>Джутовый, на качели и перевязку.</p></li>
-      <li><img src="img/l-girlyanda.webp" alt="" loading="lazy" width="420" height="420"><h3>Гирлянда</h3><p>На батарейке, по забору и крыше.</p></li>
+      <li><img src="img/l-girlyanda.webp" alt="" loading="lazy" width="420" height="420"><h3>Гирлянда</h3><p>2&nbsp;метра, 20&nbsp;огоньков, на батарейках. По забору и крыше.</p></li>
     </ul>
   </div>
 </section>
@@ -155,11 +156,11 @@
   <div class="head"><h2 id="cart-t">Корзина</h2><button type="button" class="x" data-close aria-label="Закрыть">×</button></div>
   <ul class="lines"></ul>
   <p class="empty">Пока пусто. <a href="#katalog" data-close>Выбрать набор</a></p>
-  <div class="sum"><p><span>Итого без доставки</span><b></b></p><a class="btn big" href="zakaz.html">Оформить заказ</a></div>
+  <div class="sum"><p class="sale" hidden><span>Скидка за комплект</span><i></i></p><p><span>Итого без доставки</span><b></b></p><a class="btn big" href="zakaz.html">Оформить заказ</a></div>
 </dialog>
 
-<script src="nastroyki.js"></script>
-<script src="shop.js"></script>
-<script src="site.js"></script>
+<script src="nastroyki.js?v=2.1"></script>
+<script src="shop.js?v=2.1"></script>
+<script src="site.js?v=2.1"></script>
 </body>
 </html>

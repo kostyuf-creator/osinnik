@@ -109,7 +109,7 @@ fieldset{border:0;margin:0 0 38px;padding:0}legend{font:850 38px/1 var(--big);pa
 @media(max-width:820px){
   body{font-size:18px}nav{display:none}html{scroll-padding-top:66px}.top .in{min-height:60px}
   #nabor>.in{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding-block:16px 40px;gap:0}.buy{display:contents}h1{font-size:23.5vw}.buy .lead{margin-top:14px;font-size:19px}
-  .spin{order:1;margin-top:4px}.spin canvas{max-height:58svh}.buy .plus{order:2;margin:22px 0 18px}.buy .pay{order:3}.buy>.small{order:4}.buy .btn.big{flex:1}
+  .spin{order:1;margin-top:4px}.spin canvas{max-height:58svh}.buy .plus{order:2;margin:22px 0 18px}.buy .pay{order:3}.buy>.small{order:4}.buy .btn.big{flex:1 0 auto}
   .goods{grid-template-columns:1fr;gap:40px;margin-top:34px}.goods li,.goods li:nth-child(-n+2){grid-column:auto}.goods .pic,.goods li:nth-child(-n+2) .pic{height:320px}
 
   .wall{--mm:min(.8px,.21vw);grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 18px;grid-auto-flow:dense}.wall figure,.wall figure:last-child{grid-column:auto}.wall .apron,.wall figure:has(#saw){grid-column:1/-1;margin:0;grid-row:auto}figcaption{font-size:27px}
@@ -120,3 +120,11 @@ fieldset{border:0;margin:0 0 38px;padding:0}legend{font:850 38px/1 var(--big);pa
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .own{margin-top:22px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.now{white-space:nowrap}.now s{display:inline-block;font:700 .52em/1 "Sofia Sans",sans-serif;text-decoration-thickness:2px;opacity:.72;margin-right:.15em;vertical-align:.18em}
+.plus .now s{font-size:1em;vertical-align:baseline;font-weight:500}.lines .now{display:grid;justify-items:end;gap:3px}.lines .now s{font-size:16px;margin:0}
+.off{display:inline-block;background:var(--ink);color:var(--paper);font-weight:750;padding:7px 13px;border-radius:3px;margin:0 0 14px}.off[hidden]{display:none}
+.goods .tag.off{left:auto;right:14px;background:var(--ink);color:var(--paper);margin:0}
+.sum .sale{margin:16px 0 -8px;font-weight:750}.sum .sale[hidden]{display:none}.sum .sale i{font-style:normal}
+@media(max-width:1100px){.buy .off{order:2;align-self:flex-start;margin:0 0 14px}}
+.btn{white-space:nowrap}
